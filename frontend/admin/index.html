@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ClarityVision - Админ-панель</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" style="cursor:pointer" onclick="goto('dash')">Чёткость</div>
+    <span class="tag">Admin</span>
+    <div class="spacer"></div>
+    <div class="role">Роль: <strong id="adminName">Администратор</strong></div>
+    <button class="btn" id="btnLogoutAdmin">Выйти</button>
+  </header>
+
+  <div class="layout">
+    <div class="sidebar-placeholder" aria-hidden="true"></div>
+
+    <aside>
+      <nav class="nav">
+        <a data-page="dash" class="active">📊 Дашборд</a>
+        <a data-page="users">👥 Пользователи</a>
+        <a data-page="models">🧠 Модели</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      
+      <section id="dash" class="page">
+        <div class="card">
+          <h2>Дашборд</h2>
+          <div class="grid kpi">
+            <div class="kpi">
+              <div class="h">Активная модель</div>
+              <div class="v" id="kModel">blurCNN v1.3</div>
+            </div>
+            <div class="kpi good">
+              <div class="h">Готово за сегодня</div>
+              <div class="v" id="kDone">18.4k</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="users" class="page hidden">
+        <div class="card">
+          <h2>Пользователи</h2>
+          <div class="row" style="margin-bottom:10px">
+            <input class="input" id="uLogin" placeholder="Логин">
+            <input class="input" id="uPass" type="password" placeholder="Пароль">
+            <select class="input" id="uRole">
+              <option value="client">Пользователь</option>
+              <option value="admin">Администратор</option>
+            </select>
+            <button class="btn primary" id="btnAddUser">Создать</button>
+          </div>
+          <table id="tblUsers">
+            <thead>
+              <tr>
+                <th>Логин</th>
+                <th>Роль</th>
+                <th>Статус</th>
+                <th>Дата регистрации</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      
+      <section id="models" class="page hidden">
+        <div class="card">
+          <h2>Модели</h2>
+          <div class="row" style="margin-bottom:10px">
+            <input type="file" id="mdlFile" class="input" accept=".onnx,.pt,.engine">
+            <button class="btn" id="btnUpload">Загрузить</button>
+            <span class="muted">Версия</span>
+            <input type="text" id="mdlVersion" class="input" placeholder="1.0" style="width:120px">
+</div>
+          <table id="tblModels">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Версия</th>
+                <th>Статус</th>
+                <th>Дата</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script src="../js/auth-core.js"></script>
+<script src="admin-api.js"></script>
+<script src="admin.js"></script>
+
+<div class="modal-backdrop hidden" id="modelDeleteModal">
+  <div class="modal">
+    <div class="modal__title">Удалить модель?</div>
+    <div class="modal__text" id="modelDeleteText"></div>
+    <div class="modal__actions">
+      <button class="btn" type="button" id="modelDeleteCancel">Отмена</button>
+      <button class="btn bad" type="button" id="modelDeleteConfirm">Удалить</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

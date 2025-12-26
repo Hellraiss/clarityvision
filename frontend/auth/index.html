@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ClarityVision - Авторизация</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    
+    <div class="auth-left">
+      <div class="auth-title">ClarityVision</div>
+      <p class="muted">Вход в систему анализа чёткости видео</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab" data-target="#block-login">Вход</button>
+        <button class="auth-tab" data-target="#block-register">Регистрация</button>
+      </div>
+
+      <div id="authError" class="auth-error"></div>
+
+      
+      <div id="block-login" class="auth-block active">
+        <form id="formLogin" class="auth-form">
+          <div>
+            <label>Логин</label>
+            <input type="text" id="loginLogin" class="auth-input" placeholder="Введите логин" />
+          </div>
+          <div>
+            <label>Пароль</label>
+            <input type="password" id="loginPass" class="auth-input" placeholder="Введите пароль" />
+          </div>
+
+          <div class="row2" style="margin-top:4px">
+            <div>
+              <button type="button" id="btnForgot" class="forgot-link">Забыли пароль?</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn primary" style="width:100%; margin-top:10px">
+            Войти
+          </button>
+        </form>
+      </div>
+
+      
+      <div id="block-register" class="auth-block">
+        <form id="formReg" class="auth-form">
+          <div>
+            <label>Логин</label>
+            <input type="text" id="regLogin" class="auth-input" placeholder="Придумайте логин" />
+          </div>
+          <div>
+            <label>Пароль</label>
+            <input type="password" id="regPass" class="auth-input" placeholder="Придумайте пароль" />
+          </div>
+          <div>
+            <label>Повтор пароля</label>
+            <input type="password" id="regPass2" class="auth-input" placeholder="Повторите пароль" />
+          </div>
+
+          <button type="submit" class="btn primary" style="width:100%; margin-top:10px">
+            Зарегистрироваться
+          </button>
+        </form>
+      </div>
+    </div>
+
+    
+    <div class="auth-right">
+      <div class="auth-spot">
+        <div style="padding:16px 16px 10px">
+          <h2 style="margin:0 0 6px">ClarityVision</h2>
+          <p class="muted" style="margin:0 0 8px">
+            Сервис для анализа чёткости и оценки качества видео.
+          </p>
+        </div>
+        <div style="padding:0 16px 14px">
+          <div class="small-card">
+            <p class="muted" style="margin:0">
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="forgotModal" class="modal-back">
+  <div class="modal">
+    <div class="modal-title">Восстановление пароля</div>
+    <p class="modal-text muted">
+      Укажите логин и новый пароль. Если пользователь существует, пароль будет обновлён.
+    </p>
+    <div class="modal-body">
+      <div>
+        <label>Логин</label>
+        <input type="text" id="forgotLogin" class="auth-input" placeholder="Ваш логин" />
+      </div>
+      <div>
+        <label>Новый пароль</label>
+        <input type="password" id="forgotPass" class="auth-input" placeholder="Новый пароль" />
+      </div>
+      <div>
+        <label>Повтор пароля</label>
+        <input type="password" id="forgotPass2" class="auth-input" placeholder="Повторите новый пароль" />
+      </div>
+      <div id="forgotMsg" class="auth-error" style="display:none"></div>
+<div class="modal-actions">
+  <button id="btnForgotClose" class="btn">Закрыть</button>
+  <button onclick="restorePass()" class="btn primary">Сохранить</button>
+</div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/auth-core.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

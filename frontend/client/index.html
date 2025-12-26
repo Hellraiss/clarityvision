@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ClarityVision - Клиент</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/client.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">Чёткость</div>
+    <span class="tag">Клиент</span>
+    <div class="spacer"></div>
+
+    <button class="btn" id="btnLogout">Выйти</button>
+  </header>
+
+  <div class="layout">
+    <div class="sidebar-placeholder" aria-hidden="true"></div>
+
+    <aside>
+<div class="card">
+  <h2>Входной источник</h2>
+
+<div class="file-block">
+  <div class="file-block__label">Видео или изображения</div>
+
+  <div class="file-field" id="fileField">
+    <span class="file-field__text" id="fileFieldText">Файлы не выбраны</span>
+
+    <button type="button" class="file-field__btn" id="btnPickFile">
+      Выбрать
+    </button>
+
+    <input
+      type="file"
+      id="file"
+      accept="video/*,image/*"
+      multiple
+    />
+  </div>
+</div>
+
+</div>
+
+
+      
+      <div class="card control-card">
+        <h2>Управление анализом</h2>
+
+        
+<div class="control-section">
+  <div class="row">
+    <button class="btn primary" id="btnRun">▶ Запустить</button>
+    <button class="btn" id="btnStop" disabled>■ Остановить</button>
+  </div>
+</div>
+
+        <div class="divider"></div>
+
+        
+        <div class="control-section">
+          <div class="control-title">Прогресс анализа</div>
+
+          <div class="progress">
+            <i id="progressBar"></i>
+          </div>
+
+          <div class="control-status" id="status">
+            Готово к запуску
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        
+        <div class="control-section control-section--sensitivity">
+          <div class="control-title">Чувствительность к размытию</div>
+
+          <div class="segmented" id="thMode">
+            <button class="segmented__btn" data-mode="LOW">Low</button>
+            <button class="segmented__btn segmented__btn--active" data-mode="MEDIUM">Medium</button>
+            <button class="segmented__btn" data-mode="HIGH">High</button>
+          </div>
+
+          <div class="sensitivity-list">
+            <div><b>Low</b> - допускает небольшое размытие.</div>
+            <div><b>Medium</b> - баланс чёткости и размытия.</div>
+            <div><b>High</b> - замечает даже лёгкое размытие.</div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="card">
+        <h2>Экспорт</h2>
+        <div class="row">
+          <button class="btn" id="btnCsv">Экспорт CSV</button>
+          <button class="btn" id="btnJson">Экспорт JSON</button>
+        </div>
+        <div class="muted" style="font-size:12px">
+          Экспортируйте результаты анализа в CSV или JSON.
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="panes">
+        <div class="preview">
+          <h2>Предпросмотр</h2>
+          <div class="canvas" id="canvas">
+            <div class="muted">Здесь будет кадр видео</div>
+          </div>
+          <div class="toolbar">
+            <span class="muted" id="frameInfo">Кадр: - | Время: - мс</span>
+          </div>
+        </div>
+
+        <div class="card" style="height:max-content;">
+          <h2>Сводка проекта</h2>
+          <div class="stats">
+            <div class="kpi good">
+              <div class="muted">Чёткие</div>
+              <div class="v" id="kSharp">0%</div>
+            </div>
+            <div class="kpi bad">
+              <div class="muted">Размытые</div>
+              <div class="v" id="kBlur">0%</div>
+            </div>
+            <div class="kpi">
+              <div class="muted">Обработано</div>
+              <div class="v" id="kCount">0</div>
+            </div>
+          </div>
+          <div class="muted" style="font-size:12px">
+            Значения пересчитываются в реальном времени по мере обработки кадров.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Таблица кадров</h2>
+        <table id="tbl">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Время, мс</th>
+            <th>Score</th>
+            <th>Метка</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="frame-modal-backdrop" id="frameModal">
+  <div class="frame-modal">
+    <button class="frame-modal__close" id="frameModalClose" aria-label="Закрыть">✕</button>
+    <img id="frameModalImg" alt="Кадр видео" />
+  </div>
+</div>
+
+<script src="../js/auth-core.js"></script>
+<script type="module" src="client.js"></script>
+</body>
+</html>
